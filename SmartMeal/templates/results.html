@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}
+Your Recommendations | SmartMeal
+{% endblock %}
+
+{% block content %}
+
+<section id="results-section" class="results-section">
+
+    <a href="{{ url_for('find_meals') }}" class="back-link">
+        ← Change my preferences
+    </a>
+
+    <div class="section-heading">
+
+        <span class="tag">YOUR PERSONALISED RESULTS</span>
+
+        <h2>Recommended for you</h2>
+
+        <p id="results-summary">
+            Your meal recommendations will appear here.
+        </p>
+
+    </div>
+
+    <div id="meal-results" class="meal-grid"></div>
+
+    <div class="results-actions">
+
+        <a href="{{ url_for('find_meals') }}"
+           class="primary-btn">
+            Find Other Meals
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+{% endblock %}

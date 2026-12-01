@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#246b45">
+
+    <title>
+        {% block title %}SmartMeal{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="{{ url_for('home') }}" class="logo">
+                🌿 SmartMeal
+            </a>
+
+            <nav>
+                <a href="{{ url_for('home') }}"
+                   class="{{ 'active' if request.endpoint == 'home' else '' }}">
+                    Home
+                </a>
+
+                <a href="{{ url_for('find_meals') }}"
+                   class="{{ 'active' if request.endpoint in ['find_meals', 'results'] else '' }}">
+                    Find Meals
+                </a>
+
+                <a href="{{ url_for('about') }}"
+                   class="{{ 'active' if request.endpoint == 'about' else '' }}">
+                    About
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>
