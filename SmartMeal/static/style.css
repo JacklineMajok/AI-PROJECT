@@ -568,3 +568,456 @@ nav a.active {
     padding-top: 12px;
     margin-top: 18px;
 }
+
+
+
+/* ==========================================
+   SMARTMEAL AUTHENTICATION SCREENS
+   ========================================== */
+
+.auth-body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(
+        145deg, #e7f0e4, #f8f8ef
+    );
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #23352a;
+}
+
+.auth-container,
+.auth-container * {
+    box-sizing: border-box;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px 20px;
+    margin: auto;
+}
+
+/* SmartMeal branding */
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-logo {
+    width: 76px;
+    height: 76px;
+    background: #dcebdd;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 15px;
+}
+
+.auth-brand h1 {
+    color: #286541;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.auth-brand p {
+    color: #708075;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Authentication card */
+
+.auth-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(32, 70, 45, 0.08);
+}
+
+.auth-card h2 {
+    font-size: 25px;
+    color: #23352a;
+    margin: 0 0 8px;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    color: #758078;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+/* Input fields */
+
+.auth-field {
+    margin-bottom: 18px;
+}
+
+.auth-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #34473a;
+}
+
+.auth-field input {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 14px;
+    border: 1px solid #dce4dc;
+    border-radius: 12px;
+    background: #f8faf7;
+    font-family: inherit;
+    font-size: 16px;
+    color: #23352a;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-field input:focus {
+    border-color: #388653;
+    box-shadow: 0 0 0 3px rgba(56, 134, 83, 0.1);
+}
+
+/* Password visibility */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #286541;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* Main authentication button */
+
+.auth-button {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #286541;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+}
+
+.auth-button:hover {
+    background: #1c5031;
+}
+
+/* Login and registration links */
+
+.auth-switch {
+    text-align: center;
+    font-size: 13px;
+    color: #758078;
+    line-height: 1.6;
+    margin: 22px 0 0;
+}
+
+.auth-switch a {
+    color: #286541;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Guest access */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #929c94;
+    font-size: 11px;
+    margin: 22px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    height: 1px;
+    background: #e2e8e1;
+    flex: 1;
+}
+
+.guest-button {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border: 1px solid #cbded0;
+    border-radius: 12px;
+    color: #286541;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f5f9f4;
+}
+
+.guest-button:hover {
+    background: #e5f0e4;
+}
+
+/* Feedback messages */
+
+.auth-alert {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.auth-alert.error {
+    background: #fff0f0;
+    color: #a52a2a;
+    border: 1px solid #f1caca;
+}
+
+.auth-alert.success {
+    background: #e8f5e9;
+    color: #286541;
+    border: 1px solid #c5e3cb;
+}
+
+/* Bottom message */
+
+.auth-footer {
+    text-align: center;
+    font-size: 12px;
+    color: #758078;
+    margin-top: 24px;
+}
+
+/* Smartphone responsiveness */
+
+@media (max-width: 480px) {
+
+    .auth-body {
+        align-items: flex-start;
+    }
+
+    .auth-container {
+        padding: 28px 16px;
+    }
+
+    .auth-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .auth-brand h1 {
+        font-size: 29px;
+    }
+
+    .auth-card h2 {
+        font-size: 23px;
+    }
+}
+
+
+
+/* ==========================================
+   SMARTMEAL SMARTPHONE APPLICATION FRAME
+   ========================================== */
+
+body.phone-body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        circle at top,
+        #edf3e9,
+        #d3dfd4
+    );
+    font-family: Arial, sans-serif;
+}
+
+.phone-frame,
+.phone-frame * {
+    box-sizing: border-box;
+}
+
+/* Physical smartphone frame */
+
+.phone-frame {
+    width: 420px;
+    height: min(850px, calc(100dvh - 40px));
+    padding: 9px;
+    border: 2px solid #435047;
+    border-radius: 44px;
+    background: #17231b;
+    box-shadow:
+        0 25px 70px rgba(20, 45, 30, 0.25),
+        0 0 0 4px #a5b2a7;
+    overflow: hidden;
+}
+
+/* Inner smartphone screen */
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 33px;
+    background: #f7f9f3;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Top status bar */
+
+.phone-status-bar {
+    position: relative;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    color: #23352a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.phone-camera {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 23px;
+    background: #17231b;
+    border-radius: 20px;
+}
+
+.phone-status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Scrollable application content */
+
+.phone-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+.phone-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Bottom smartphone indicator */
+
+.phone-bottom {
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phone-home-indicator {
+    width: 110px;
+    height: 5px;
+    border-radius: 10px;
+    background: #17231b;
+}
+
+/* Authentication pages inside smartphone */
+
+.phone-content .auth-container {
+    width: 100%;
+    max-width: none;
+    padding: 20px 16px;
+    margin: 0;
+}
+
+.phone-content .auth-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+}
+
+.phone-content .auth-brand {
+    margin-bottom: 20px;
+}
+
+.phone-content .auth-logo {
+    width: 65px;
+    height: 65px;
+    font-size: 30px;
+}
+
+.phone-content .auth-brand h1 {
+    font-size: 28px;
+}
+
+.phone-content .auth-footer {
+    margin-bottom: 15px;
+}
+
+/* Actual mobile devices */
+
+@media (max-width: 480px) {
+
+    body.phone-body {
+        background: #f7f9f3;
+    }
+
+    .phone-frame {
+        width: 100%;
+        height: 100dvh;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .phone-screen {
+        border-radius: 0;
+    }
+
+    .phone-status-bar,
+    .phone-bottom {
+        display: none;
+    }
+}

@@ -1,0 +1,210 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | SmartMeal{% endblock %}
+
+{% block content %}
+
+{% set account_name = user['full_name'] if user is defined and user else session.get('full_name', 'Student') %}
+
+<div class="profile-page">
+
+    <!-- Page heading -->
+
+    <section class="page-heading">
+
+        <h1>My Profile</h1>
+
+        <p>
+            Manage your SmartMeal account.
+        </p>
+
+    </section>
+
+
+    <!-- Profile overview -->
+
+    <section class="profile-overview">
+
+        <div class="profile-avatar">
+
+            {{ account_name[:1] | upper }}
+
+        </div>
+
+        <h2>{{ account_name }}</h2>
+
+        {% if user is defined and user %}
+
+            <p>{{ user['email'] }}</p>
+
+        {% endif %}
+
+        <span class="account-label">
+            SmartMeal Member
+        </span>
+
+    </section>
+
+
+    <!-- Account information -->
+
+    <section class="profile-card">
+
+        <h2>Personal Information</h2>
+
+        <div class="information-row">
+
+            <span class="information-label">
+                Full Name
+            </span>
+
+            <strong>{{ account_name }}</strong>
+
+        </div>
+
+        {% if user is defined and user %}
+
+            <div class="information-row">
+
+                <span class="information-label">
+                    Email Address
+                </span>
+
+                <strong>{{ user['email'] }}</strong>
+
+            </div>
+
+            <div class="information-row">
+
+                <span class="information-label">
+                    Member Since
+                </span>
+
+                <strong>
+                    {{ user['created_at'][:10] }}
+                </strong>
+
+            </div>
+
+        {% else %}
+
+            <p>
+                Additional account information
+                is currently unavailable.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Account activities -->
+
+    <section class="profile-card">
+
+        <h2>My Activities</h2>
+
+        <a href="/saved-meals"
+           class="profile-option">
+
+            <span class="option-icon">♡</span>
+
+            <div>
+
+                <h3>Saved Meals</h3>
+
+                <p>View your favourite meals.</p>
+
+            </div>
+
+            <span class="option-arrow">›</span>
+
+        </a>
+
+
+        <div class="profile-option">
+
+            <span class="option-icon">🕒</span>
+
+            <div>
+
+                <h3>Recommendation History</h3>
+
+                <p>Coming soon</p>
+
+            </div>
+
+        </div>
+
+
+        <a href="{{ url_for('find_meals') }}"
+           class="profile-option">
+
+            <span class="option-icon">🍴</span>
+
+            <div>
+
+                <h3>Find Meals</h3>
+
+                <p>Discover your next meal.</p>
+
+            </div>
+
+            <span class="option-arrow">›</span>
+
+        </a>
+
+
+        <a href="/about"
+           class="profile-option">
+
+            <span class="option-icon">ⓘ</span>
+
+            <div>
+
+                <h3>About SmartMeal</h3>
+
+                <p>Learn how SmartMeal works.</p>
+
+            </div>
+
+            <span class="option-arrow">›</span>
+
+        </a>
+
+    </section>
+
+
+    <!-- Logout -->
+
+    <section class="profile-card">
+
+        <h2>Account Settings</h2>
+
+        <p>
+            You can securely log out of your
+            SmartMeal account below.
+        </p>
+
+        <form action="{{ url_for('logout') }}"
+              method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    class="logout-button">
+
+                Log Out
+
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

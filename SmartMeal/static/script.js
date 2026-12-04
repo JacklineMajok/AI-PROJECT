@@ -1,4 +1,5 @@
 // SmartMeal - Frontend functionality
+console.log("SmartMeal JavaScript loaded successfully");
 
 let allIngredients = [];
 let selectedIngredients = new Set();

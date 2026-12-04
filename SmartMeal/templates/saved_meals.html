@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Saved Meals | SmartMeal{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <section class="page-heading">
+
+        <h1>Saved Meals ♡</h1>
+
+        <p>
+            Keep your favourite meals in one place.
+        </p>
+
+    </section>
+
+    {% if meals %}
+
+        {% for meal in meals %}
+
+            <section class="profile-card">
+
+                <div class="food-icon lunch-icon">
+                    🍲
+                </div>
+
+                <h2>{{ meal.meal_name }}</h2>
+
+                <p>
+                    {{ meal.country }} |
+                    {{ meal.meal_type }}
+                </p>
+
+                <p>
+                    Estimated cost:
+                    <strong>
+                        GH₵{{ meal.estimated_cost }}
+                    </strong>
+                </p>
+
+                <h3>Ingredients</h3>
+
+                <p>
+                    {{ meal.ingredients.replace(';', ', ') }}
+                </p>
+
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="profile-overview">
+
+            <div class="profile-avatar">
+                ♡
+            </div>
+
+            <h2>No saved meals yet</h2>
+
+            <p>
+                Discover delicious and affordable meals
+                and keep your favourites here.
+            </p>
+
+            <a href="{{ url_for('find_meals') }}"
+               class="dashboard-button"
+               style="background: #286541; color: white;">
+
+                Explore Meals →
+
+            </a>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

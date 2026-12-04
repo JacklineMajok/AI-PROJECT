@@ -1,0 +1,110 @@
+
+
+{% extends "phone_layout.html" %}
+
+{% block title %}Login | SmartMeal{% endblock %}
+
+{% block phone_content %}
+
+    <main class="auth-container">
+
+        <div class="auth-brand">
+            <div class="auth-logo">🍽️</div>
+            <h1>SmartMeal</h1>
+            <p>Eat smart. Spend less.</p>
+        </div>
+
+        <section class="auth-card">
+
+            <h2>Welcome back!</h2>
+            <p class="auth-subtitle">
+                Log in to continue your meal journey.
+            </p>
+
+            {% with messages = get_flashed_messages(
+                with_categories=true) %}
+
+                {% for category, message in messages %}
+                    <div class="auth-alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('login') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="auth-field">
+                    <label for="email">Email address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('password', this)">
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Log in
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">
+                    Sign up
+                </a>
+            </p>
+
+
+        </section>
+
+        <p class="auth-footer">
+            Your smart companion for affordable meals.
+        </p>
+
+    </main>
+
+    <script>
+        function togglePassword(id, button) {
+            const input = document.getElementById(id);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "Hide";
+            } else {
+                input.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+{% endblock %}
