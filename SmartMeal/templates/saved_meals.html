@@ -47,6 +47,10 @@
                     {{ meal.ingredients.replace(';', ', ') }}
                 </p>
 
+                <form method="post" action="{{ url_for('remove_meal', meal_id=meal.meal_id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="logout-button">Remove from favourites</button>
+                </form>
             </section>
 
         {% endfor %}

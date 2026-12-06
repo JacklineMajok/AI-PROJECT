@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Recommendation History | SmartMeal{% endblock %}
+{% block content %}
+<div class="profile-page">
+<section class="page-heading"><a href="{{ url_for('profile') }}">← Back to Profile</a><h1>Recommendation History</h1><p>Revisit your previous meal searches.</p></section>
+{% for item in items %}
+<section class="profile-card"><span class="account-label">{{ item.created_at }} UTC</span><h2>Budget: GH₵{{ '%.2f'|format(item.budget) }}</h2>
+<p>Ingredients: {{ item.preferences.ingredients|join(', ') or 'None selected' }}</p><p>{{ item.preferences.meal_type|title }} · {{ item.preferences.food_category|title }} · {{ item.preferences.mode|title }}</p>
+<h3>Recommended meals</h3>{% for meal in item.recommendations %}<div class="information-row"><strong>{{ meal.meal_name }}</strong><span>GH₵{{ '%.2f'|format(meal.estimated_cost) }} · {{ '%.1f'|format(meal.final_score * 100) }}% score</span></div>{% else %}<p>No matching meals.</p>{% endfor %}</section>
+{% else %}<section class="profile-overview"><h2>No recommendation history yet</h2><p>Complete a meal search to see it here.</p><a href="{{ url_for('find_meals') }}">Find meals →</a></section>{% endfor %}
+</div>{% endblock %}

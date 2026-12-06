@@ -972,3 +972,4 @@ a.profile-option:hover {
     }
 
 }
+.favourite-button { padding: 12px 18px; border: 1px solid #286541; border-radius: 12px; background: #e1eddf; color: #286541; font-weight: 700; cursor: pointer; width: 100%; }

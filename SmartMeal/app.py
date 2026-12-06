@@ -3,6 +3,7 @@ import secrets
 import sqlite3
 import hmac
 import re
+import json
 
 from pathlib import Path
 
@@ -18,7 +19,6 @@ from werkzeug.security import (
 
 from database import get_db_connection, init_db
 
-from flask import Flask, render_template, request, jsonify
 from recommender import (
     load_meals,
     recommend_meals,
@@ -158,6 +158,12 @@ def recommend():
                 if not meal["missing_ingredients"]
             ]
 
+        conn = get_db_connection()
+        try:
+            conn.execute("INSERT INTO recommendation_history (user_id,budget,preferences,recommendations) VALUES (?,?,?,?)", (session['user_id'], budget, json.dumps(dict(ingredients=ingredients, meal_type=meal_type, food_category=category, mode=mode)), json.dumps(recommendations[:5])))
+            conn.commit()
+        finally:
+            conn.close()
         return jsonify({
             "recommendations": recommendations[:5],
             "total_matches": len(recommendations)
@@ -363,8 +369,6 @@ def profile():
     return render_template("profile.html", user=user)
 
 
-if __name__ == "__main__":
-    app.run(debug=True)
 
 @app.route("/saved-meals")
 def saved_meals():
@@ -404,3 +408,67 @@ def saved_meals():
         "saved_meals.html",
         meals=favourites
     )
+
+
+@app.after_request
+def private_cache(response):
+    if not request.path.startswith('/static/') and request.path != '/api/meals':
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
+@app.route('/history')
+def history():
+    if not session.get('user_id'):
+        return redirect(url_for('login'))
+    conn = get_db_connection()
+    try:
+        rows = conn.execute('SELECT * FROM recommendation_history WHERE user_id=? ORDER BY id DESC', (session['user_id'],)).fetchall()
+        items = [dict(row) for row in rows]
+        for item in items:
+            item['preferences'] = json.loads(item['preferences'])
+            item['recommendations'] = json.loads(item['recommendations'])
+    finally:
+        conn.close()
+    return render_template('history.html', items=items)
+
+@app.route('/api/favourites', methods=['GET','POST'])
+def favourites_api():
+    if not session.get('user_id'):
+        return jsonify(error='Please log in'), 401
+    conn = get_db_connection()
+    try:
+        if request.method == 'POST':
+            expected = session.get('csrf_token', '')
+            if not expected or not hmac.compare_digest(expected, request.headers.get('X-CSRF-Token','')):
+                return jsonify(error='Invalid security token'), 400
+            data = request.get_json(silent=True) or {}
+            if not isinstance(data, dict):
+                return jsonify(error='Invalid request'), 400
+            meal_id = str(data.get('meal_id',''))
+            if meal_id not in {str(m['meal_id']) for m in load_meals()} or not isinstance(data.get('saved'), bool):
+                return jsonify(error='Invalid meal or action'), 400
+            if data['saved']:
+                conn.execute('INSERT OR IGNORE INTO saved_meals(user_id,meal_id) VALUES (?,?)', (session['user_id'],meal_id))
+            else:
+                conn.execute('DELETE FROM saved_meals WHERE user_id=? AND meal_id=?', (session['user_id'],meal_id))
+            conn.commit()
+        ids = [r[0] for r in conn.execute('SELECT meal_id FROM saved_meals WHERE user_id=?', (session['user_id'],))]
+        return jsonify(saved_ids=ids)
+    finally:
+        conn.close()
+
+@app.route('/remove-meal/<meal_id>', methods=['POST'])
+def remove_meal(meal_id):
+    if not session.get('user_id'):
+        return redirect(url_for('login'))
+    validate_csrf()
+    conn = get_db_connection()
+    try:
+        conn.execute('DELETE FROM saved_meals WHERE user_id=? AND meal_id=?', (session['user_id'],meal_id))
+        conn.commit()
+    finally:
+        conn.close()
+    return redirect(url_for('saved_meals'))
+
+if __name__ == '__main__':
+    app.run(host='127.0.0.1', port=5000, debug=False)

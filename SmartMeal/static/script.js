@@ -227,7 +227,7 @@ function escapeHTML(value) {
 // 6. DISPLAY RECOMMENDATIONS
 // ==========================================
 
-function displayResults() {
+async function displayResults() {
 
     const resultsContainer = document.getElementById("meal-results");
     const resultsSummary = document.getElementById("results-summary");
@@ -271,6 +271,11 @@ function displayResults() {
         `Showing ${meals.length} of ${data.total_matches}
         suitable meals, ranked for you.`;
 
+    let savedIds = [];
+    try {
+        const response = await fetch('/api/favourites');
+        if (response.ok) savedIds = (await response.json()).saved_ids;
+    } catch (error) { console.error(error); }
     meals.forEach((meal, index) => {
 
         const card = document.createElement("article");
@@ -358,6 +363,22 @@ function displayResults() {
             </p>
         `;
 
+        const heart = document.createElement('button');
+        heart.type = 'button';
+        heart.className = 'favourite-button';
+        let saved = savedIds.includes(String(meal.meal_id));
+        const update = () => { heart.textContent = saved ? '♥ Saved — remove' : '♡ Save meal'; heart.setAttribute('aria-pressed', String(saved)); };
+        update();
+        heart.onclick = async () => {
+            heart.disabled = true;
+            try {
+                const response = await fetch('/api/favourites', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':document.querySelector('meta[name="csrf-token"]').content}, body:JSON.stringify({meal_id:String(meal.meal_id),saved:!saved})});
+                if (!response.ok) throw new Error('Could not update favourites');
+                saved = (await response.json()).saved_ids.includes(String(meal.meal_id));
+                update();
+            } catch(error) { alert(error.message); } finally { heart.disabled = false; }
+        };
+        card.appendChild(heart);
         resultsContainer.appendChild(card);
     });
 }

@@ -22,7 +22,15 @@
 
 </head>
 
-<body class="website-body">
+<body class="website-body" data-account="{{ session.get('user_id', '') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+    if (sessionStorage.getItem('smartmealAccount') !== document.body.dataset.account) {
+        sessionStorage.removeItem('smartmealResults');
+        sessionStorage.removeItem('smartmealPreferences');
+        sessionStorage.setItem('smartmealAccount', document.body.dataset.account);
+    }
+    </script>
 
     {% block phone_content %}
     {% endblock %}
