@@ -141,6 +141,9 @@ def recommend():
                 "error": "Invalid recommendation mode."
             }), 400
 
+        priority = data.get("priority", "balanced")
+        if not isinstance(priority, str) or priority not in ("balanced", "budget", "ingredients"):
+            return jsonify({"error": "Invalid priority."}), 400
         meals = load_meals()
 
         recommendations = recommend_meals(
@@ -148,7 +151,7 @@ def recommend():
             budget,
             ingredients,
             meal_type,
-            category
+            category, priority
         )
 
         # Cook now mode
@@ -160,7 +163,7 @@ def recommend():
 
         conn = get_db_connection()
         try:
-            conn.execute("INSERT INTO recommendation_history (user_id,budget,preferences,recommendations) VALUES (?,?,?,?)", (session['user_id'], budget, json.dumps(dict(ingredients=ingredients, meal_type=meal_type, food_category=category, mode=mode)), json.dumps(recommendations[:5])))
+            conn.execute("INSERT INTO recommendation_history (user_id,budget,preferences,recommendations) VALUES (?,?,?,?)", (session['user_id'], budget, json.dumps(dict(ingredients=ingredients, meal_type=meal_type, food_category=category, mode=mode, priority=priority)), json.dumps(recommendations[:5])))
             conn.commit()
         finally:
             conn.close()

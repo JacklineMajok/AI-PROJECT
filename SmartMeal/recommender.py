@@ -1,6 +1,8 @@
 import csv
 from pathlib import Path
 
+PRIORITIES = {"balanced": (0.5, 0.3, 0.2), "budget": (0.25, 0.15, 0.6), "ingredients": (0.7, 0.2, 0.1)}
+
 DATA_PATH = Path(__file__).parent / "data" / "meals.csv"
 
 
@@ -115,8 +117,13 @@ def budget_score(meal, budget):
 
 # Generate and rank meal recommendations
 def recommend_meals(meals, budget, user_ingredients,
-                    preferred_type, preferred_category):
+                    preferred_type, preferred_category, priority="balanced"):
 
+    if priority not in PRIORITIES:
+        raise ValueError("Invalid priority.")
+    if not 0 < budget < float("inf"):
+        raise ValueError("Invalid budget.")
+    wi, wp, wb = PRIORITIES[priority]
     recommendations = []
 
     affordable_meals = filter_by_budget(meals, budget)
@@ -136,9 +143,9 @@ def recommend_meals(meals, budget, user_ingredients,
 
         # Calculate weighted recommendation score
         final_score = (
-            0.5 * i_score +
-            0.3 * p_score +
-            0.2 * b_score
+            wi * i_score +
+            wp * p_score +
+            wb * b_score
         )
 
         # Store meal and recommendation details
@@ -148,6 +155,8 @@ def recommend_meals(meals, budget, user_ingredients,
         result["preference_score"] = p_score
         result["budget_score"] = b_score
         result["final_score"] = final_score
+        result["priority"] = priority
+        result["weights"] = {"ingredients": wi, "preferences": wp, "budget": wb}
         result["matched_ingredients"] = sorted(matched)
         result["missing_ingredients"] = sorted(missing)
         result["remaining_budget"] = (

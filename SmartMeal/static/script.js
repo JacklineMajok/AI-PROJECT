@@ -140,6 +140,7 @@ async function submitPreferences(event) {
 
     const userPreferences = {
         budget: budget,
+        priority: document.getElementById("priority").value,
 
         ingredients: Array.from(selectedIngredients),
 
@@ -325,7 +326,10 @@ async function displayResults() {
                 </div>
             </div>
 
-            <div class="score-details">
+            <details class="score-details" open>
+                <summary><strong>Why this meal?</strong></summary>
+                <p>Within your estimated budget. You have ${meal.matched_ingredients.length} of ${meal.matched_ingredients.length + meal.missing_ingredients.length} required ingredients.</p>
+                <p>Weighted contributions (percentage points): ingredient ${formatPercentage(meal.ingredient_score * (meal.weights?.ingredients ?? 0.5))}, preference ${formatPercentage(meal.preference_score * (meal.weights?.preferences ?? 0.3))}, budget ${formatPercentage(meal.budget_score * (meal.weights?.budget ?? 0.2))}. Their sum is the ranking score, not a probability.</p>
 
                 <p>Ingredient match:
                     ${formatPercentage(meal.ingredient_score)}
@@ -339,7 +343,7 @@ async function displayResults() {
                     ${formatPercentage(meal.budget_score)}
                 </p>
 
-            </div>
+            </details>
 
             <div class="ingredient-details">
 
@@ -409,6 +413,7 @@ function restorePreferences() {
     document.getElementById("food-category").value =
         preferences.food_category;
 
+    document.getElementById("priority").value = preferences.priority || "balanced";
     selectedIngredients = new Set(preferences.ingredients);
 
     const mode = document.querySelector(
