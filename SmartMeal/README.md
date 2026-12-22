@@ -26,3 +26,17 @@ From SmartMeal run `python -m unittest discover -s tests -v`. Manually verify re
 
 ## GitHub
 Copy this SmartMeal folder's contents into the existing SmartMeal folder in your cloned repository. Preserve .git, .venv and instance. Commit and push via GitHub Desktop. The included .gitignore excludes local secrets, databases and caches, but does not untrack files already committed. If instance files were tracked, remove them from tracking (`git rm -r --cached SmartMeal/instance` from repository root), rotate the secret key and address any exposed user data before sharing. Never publish the database. Keep a private backup of local data.
+
+## macOS Setup Instructions
+
+Open the terminal in the SmartMeal folder and run:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:5000/ in your browser.
+Keep the terminal running while using the application.
