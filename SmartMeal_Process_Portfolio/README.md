@@ -1,27 +1,41 @@
 # SmartMeal | CS254 Process Portfolio
-Team 03 — Eyram Awo Tenge (82572028), Jackline Yom Ajoh Majok (39432028)
-Prepared from supplied records on 22 December 2026. Due 23 December 2026.
 
-## Start here
-| Requirement | Included | Outstanding |
+Team 03: Eyram Awo Tenge (82572028), Jackline Yom Ajoh Majok (39432028).
+
+Original portfolio assembled from supplied records on 22 December 2026. Updated with finalisation contributions evidenced on 22–23 December 2026.
+
+- Project repository: https://github.com/JacklineMajok/AI-PROJECT
+- Process portfolio: https://github.com/JacklineMajok/AI-PROJECT/tree/main/SmartMeal_Process_Portfolio
+- Commit history: https://github.com/JacklineMajok/AI-PROJECT/commits/main/
+- Demo video: [Insert actual unlisted YouTube link]
+
+## Contents
+
+| Requirement | Evidence included | Outstanding |
 |---|---|---|
-| 01_Drafts | Original 21 Nov task/design chat extract; genuine historical code snapshots (30 Nov and 1 Dec) | Approved proposal and two genuine earlier report drafts not supplied. |
-| 02_Version_History | Seven original commit records, history URL and file-change log | All commits in supplied clone identify JacklineMajok; recover other genuine contributions if available and confirm instructor access. |
-| 03_Decision_Log | Six decision records (table and CSV), linked to actual chat/commits | Have team confirm retrospective descriptions; no fabricated original log. |
-| 04_Meeting_Notes | Six dated chat check-in summaries and timestamped original excerpts | Confirm instructor accepts asynchronous chats; formal meeting records not supplied. |
-| 05_Final_Product | Clean source, data description, README, final report export and validation record | Add real demo video link and complete the report cover and contribution agreement. |
-| Individual reflection | A separate draft PDF for Eyram is delivered outside this ZIP | Eyram must verify the reflection in her own words; Jackline must write her own. |
-| AI-use statement | Separate draft starter in this folder | Team must add actual prompts, uses, affected portions and verification. |
+| 01_Drafts | Original dated task/design chat extract; genuine historical code snapshots (30 Nov and 1 Dec) | Formal approved proposal and two genuine earlier report drafts not supplied. |
+| 02_Version_History | Seven original commits and three additional documented contributions, history URLs, file-change log and screenshot evidence | Exact Git timestamps and full SHAs of later screenshot-only commits to be checked from the live history. |
+| 03_Decision_Log | Six decision records linked to actual chat and Git commits | Team to confirm retrospective descriptions. |
+| 04_Meeting_Notes | Six dated chat check-in summaries and original timestamped excerpts | Confirm instructor accepts asynchronous check-ins as meeting evidence. |
+| 05_Final_Product | Application source, data description, run instructions, report and verification records | Confirm latest documentation copies, demo and contribution shares. |
+| Individual reflection | Submitted separately by each member | Each member must review their own account. |
+| AI-use statement | Draft statement of documented use | Team must verify and add any earlier prompts and verification not supplied. |
 
-The submitted report body fits the 4-page limit (six pages total including cover and references). The 29–30 November chat reallocated work to Eyram for dataset and frontend and Jackline for recommendation algorithm, backend and integration; the supplied report attributes some different tasks and specifies 50% shares without confirmed agreement. Roles and shares must reflect completed work with genuine evidence, not merely assignments. Review and correct before final submission.
+## Contributions evidenced by version history
 
-## Publication checklist
-1. Obtain any authentic missing proposal versions/report drafts (including actual earlier Word version history, if available). Do not fabricate them.
-2. Confirm contribution allocation and locate each member's actual work evidence. If no separate commit is available, disclose that.
-3. Add real unlisted YouTube demo (under 5 minutes), make the portfolio available to the instructors in a shared folder/repository, and paste the accessible links on the report cover and final-product README.
-4. Check all links from an account with instructor-equivalent access. The supplied 1drv.ms link points to shared Word, not the GitHub repository.
-5. Complete AI-use statement and both individual reflections. Test the live app and record real results.
-6. Review repository history containing previously tracked private database/key before sharing; do not upload those files. If exposed, rotate the key and address any affected data.
-7. Submit corrected report PDF, demo URL, portfolio link, AI-use statement, and individual PDFs.
+The supplied original Git history records seven commits attributed to JacklineMajok between 29 November and 6 December 2026. Eyram contributed three additional documented changes during finalisation:
 
-Repository recorded in supplied files: https://github.com/JacklineMajok/AI-PROJECT
+- 07b31f9: Add macOS setup instructions (22 December 2026, GitHub author Mitsui128).
+- a994577: Document dataset structure and limitations (successful push observed by 23 December 2026).
+- dc096bb: Add project process portfolio (successful push observed by 23 December 2026).
+
+The role assignment in the 29–30 November WhatsApp discussion allocated dataset preprocessing and frontend work to Eyram, and algorithm, backend, integration and technical evaluation to Jackline. Assigned tasks do not by themselves prove completed work. The current record distinguishes those assignments from verified contributions. Percentage shares have not been agreed; both members must confirm them before the report is final.
+
+## Submission checks
+
+Unlisted YouTube demo URL not yet provided. Insert the actual link before submission.
+
+- Confirm that instructors have permission to access the code and portfolio, and check the report and demo links.
+- Submit the report PDF, demo URL, portfolio URL, the verified AI-use statement, and a separate individual reflection PDF from each member.
+- Include genuine original records where available; missing drafts or formal meetings must not be fabricated.
+- Review the Git history containing formerly tracked runtime database and secret key. Rotate exposed credentials if necessary and restrict access to private records. No private database or secret should be uploaded.
