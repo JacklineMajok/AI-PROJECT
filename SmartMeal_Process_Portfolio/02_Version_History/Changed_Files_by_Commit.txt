@@ -1,0 +1,85 @@
+Original commit dates and file-level changes recovered 22 December 2026. No content from secret or database files is included.
+
+8cbef8575f4e5c0621fa083ba6d75f30c817b3f1 2026-11-29T22:22:13Z JacklineMajok Main
+
+A	SmartMeal/README.md
+A	SmartMeal/app.py
+A	SmartMeal/data/meals.csv
+A	SmartMeal/recommender.py
+A	SmartMeal/requirements.txt
+A	SmartMeal/static/script.js
+A	SmartMeal/static/style.css
+A	SmartMeal/templates/index.html
+A	SmartMeal/templates/results.html
+A	SmartMeal/tests/test_recommender.py
+40a5e88affa65ce31024b9c0d8de8ec289eac713 2026-11-30T00:07:56Z JacklineMajok mlo
+
+M	SmartMeal/data/meals.csv
+M	SmartMeal/recommender.py
+1a3ef04239a1c7fb1026394a1819a13e7e15db3c 2026-12-01T08:10:41Z JacklineMajok mb
+
+A	SmartMeal/__pycache__/recommender.cpython-314.pyc
+M	SmartMeal/app.py
+A	SmartMeal/static/manifest.json
+M	SmartMeal/static/script.js
+M	SmartMeal/static/style.css
+A	SmartMeal/static/sw.js
+A	SmartMeal/templates/about.html
+A	SmartMeal/templates/base.html
+A	SmartMeal/templates/find_meals.html
+M	SmartMeal/templates/index.html
+M	SmartMeal/templates/results.html
+c7eb3e73478166b693cd08a8da61f0ae4f5574c4 2026-12-04T19:36:57Z JacklineMajok mom
+
+A	SmartMeal/__pycache__/app.cpython-314.pyc
+A	SmartMeal/__pycache__/database.cpython-314.pyc
+M	SmartMeal/app.py
+A	SmartMeal/database.py
+A	SmartMeal/instance/secret_key
+A	SmartMeal/instance/smartmeal.db
+A	SmartMeal/static/app_design.css
+M	SmartMeal/static/script.js
+R100	SmartMeal/static/sw.js	SmartMeal/static/service-worker.js
+M	SmartMeal/static/style.css
+M	SmartMeal/templates/base.html
+M	SmartMeal/templates/find_meals.html
+A	SmartMeal/templates/history.html
+M	SmartMeal/templates/index.html
+A	SmartMeal/templates/login.html
+A	SmartMeal/templates/phone_layout.html
+A	SmartMeal/templates/profile.html
+A	SmartMeal/templates/register.html
+A	SmartMeal/templates/saved_meals.html
+f538f6589dc5953fa1b69dc4ed0cac7087a4f2e0 2026-12-06T22:31:42Z JacklineMajok mommy
+
+A	SmartMeal/.gitignore
+M	SmartMeal/README.md
+M	SmartMeal/app.py
+M	SmartMeal/requirements.txt
+M	SmartMeal/static/app_design.css
+M	SmartMeal/static/script.js
+M	SmartMeal/templates/history.html
+M	SmartMeal/templates/phone_layout.html
+M	SmartMeal/templates/profile.html
+M	SmartMeal/templates/saved_meals.html
+M	SmartMeal/tests/test_recommender.py
+06e408ee2caba57b6756240b19e49e68d87cba7d 2026-12-06T22:51:58Z JacklineMajok Remove private database and secret key from version control
+
+D	SmartMeal/__pycache__/app.cpython-314.pyc
+D	SmartMeal/__pycache__/database.cpython-314.pyc
+D	SmartMeal/__pycache__/recommender.cpython-314.pyc
+D	SmartMeal/instance/secret_key
+D	SmartMeal/instance/smartmeal.db
+4f880defe9deaea60328bebc5e9898139aa41bd8 2026-12-06T23:50:26Z JacklineMajok mom
+
+M	SmartMeal/app.py
+A	SmartMeal/evaluation/README.md
+A	SmartMeal/evaluation/evaluate.py
+A	SmartMeal/evaluation/rankings.csv
+A	SmartMeal/evaluation/ratings.csv
+M	SmartMeal/recommender.py
+M	SmartMeal/static/script.js
+M	SmartMeal/templates/about.html
+M	SmartMeal/templates/find_meals.html
+M	SmartMeal/templates/history.html
+A	SmartMeal/tests/test_priorities.py

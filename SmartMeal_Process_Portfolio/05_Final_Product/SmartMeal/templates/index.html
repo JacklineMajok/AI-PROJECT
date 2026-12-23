@@ -1,0 +1,200 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | SmartMeal{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Personalised greeting -->
+
+    <section class="dashboard-greeting">
+
+        <span class="welcome-label">
+            YOUR DAILY FOOD COMPANION
+        </span>
+
+        <h1>
+            Hello, {{ session.get(
+                'full_name', 'Student'
+            ).split()[0] }}! 👋
+        </h1>
+
+        <p>What are we eating today?</p>
+
+    </section>
+
+
+    <!-- Welcome card -->
+
+    <section class="welcome-banner">
+
+        <span class="banner-label">
+            ✨ SMART EATING STARTS HERE
+        </span>
+
+        <h2>
+            Eat smart.<br>
+            Spend less.
+        </h2>
+
+        <p>
+            Discover delicious and affordable meals
+            using ingredients you already have.
+        </p>
+
+        <a href="{{ url_for('find_meals') }}"
+           class="dashboard-button">
+
+            Find my meals →
+
+        </a>
+
+    </section>
+
+
+    <!-- Quick access cards -->
+
+    <section class="dashboard-stats">
+
+        <a href="/saved-meals"
+           class="stat-card stat-green">
+
+            <span class="stat-icon">♡</span>
+
+            <h3>Favourites</h3>
+
+            <p>Meals you love</p>
+
+        </a>
+
+
+        <a href="{{ url_for('find_meals') }}"
+           class="stat-card stat-cream">
+
+            <span class="stat-icon">🍽️</span>
+
+            <h3>30 Meals</h3>
+
+            <p>Ready to explore</p>
+
+        </a>
+
+    </section>
+
+
+    <!-- Meal categories -->
+
+    <section class="explore-section">
+
+        <div class="section-heading">
+
+            <h2>Explore meals</h2>
+
+            <p>Something delicious for today.</p>
+
+        </div>
+
+
+        <div class="explore-grid">
+
+            <a href="{{ url_for('find_meals') }}"
+               class="explore-card">
+
+                <div class="food-icon breakfast-icon">
+                    🥣
+                </div>
+
+                <h3>Breakfast</h3>
+
+                <p>Start your day right.</p>
+
+                <span class="explore-link">
+                    Find meals →
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('find_meals') }}"
+               class="explore-card">
+
+                <div class="food-icon lunch-icon">
+                    🍛
+                </div>
+
+                <h3>Lunch</h3>
+
+                <p>Fuel your busy day.</p>
+
+                <span class="explore-link">
+                    Find meals →
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('find_meals') }}"
+               class="explore-card">
+
+                <div class="food-icon dinner-icon">
+                    🍲
+                </div>
+
+                <h3>Dinner</h3>
+
+                <p>End your day satisfied.</p>
+
+                <span class="explore-link">
+                    Find meals →
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('find_meals') }}"
+               class="explore-card">
+
+                <div class="food-icon snack-icon">
+                    🥪
+                </div>
+
+                <h3>Snacks</h3>
+
+                <p>A little something tasty.</p>
+
+                <span class="explore-link">
+                    Find meals →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Daily tip -->
+
+    <section class="daily-tip">
+
+        <span class="tip-icon">💡</span>
+
+        <div>
+
+            <h3>SmartMeal Tip</h3>
+
+            <p>
+                Check the ingredients you already
+                have before buying more.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+

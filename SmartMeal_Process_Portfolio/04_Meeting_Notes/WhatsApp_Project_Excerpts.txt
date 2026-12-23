@@ -1,0 +1,122 @@
+SOURCE EXCERPTS — Intro to AI project WhatsApp export
+Original message timestamps and text are preserved below. Excerpts selected on 22 December 2026 from the supplied export; unrelated greetings/personal details are omitted. Attachment placeholders are original and the attachment bytes were not supplied. No messages have been backdated. The complete original export is retained by the team.
+Names in export: Mitsui (Eyram); Yomide (teammate, identified as Jackline in supplied report; confirm mapping).
+
+[21/11/2026, 12:04:48] Mitsui: ### **Step 1: Dataset Curation &amp; Schema Design**
+
+**Goal:** Build a structured dataset of at least **30 Ghanaian and African meals** with ingredient lists, estimated costs, and meal categories (breakfast, lunch, dinner) in CSV or JSON format[2].
+
+* **Teammate 1 (Schema &amp; Format Setup):**
+  * Defines the dataset structure/schema (e.g., data fields like `meal_id`, `meal_name`, `estimated_cost`, `ingredients_list`, `category`)[2][3].
+  * Formats and validates the CSV/JSON file to ensure ingredient tags and numeric cost values are cleanly parseable by Python[3].
+* **Teammate 2 (Data Gathering &amp; Meal Research):**
+  * Researches 30+ Ghanaian and African student-friendly recipes, ingredients, and realistic local cost estimates[2].
+  * Populates the meal information directly into the CSV/JSON file[2][3].
+
+---
+
+### **Step 2: Core AI Engine &amp; Recommendation Algorithm**
+
+**Goal:** Develop the Python-based recommendation system using **content-based filtering** and a **weighted scoring algorithm**[2].
+
+* **Teammate 1 (Weighted Scoring &amp; Ranking Engine):**
+  * Writes the content-based filtering logic in Python that compares user preference profiles against stored meal characteristics[2].
+  * Develops the **weighted scoring algorithm** to rank matching meals based on preference overlap[3].
+* **Teammate 2 (Hard-Constraint Filtering &amp; Input Parsing):**
+  * Writes Python functions to filter out meals exceeding the user's budget or lacking mandatory ingredients[6][7].
+  * Implements text-processing functions to clean and match user-selected ingredient inputs against dataset tags[3][7].
+
+---
+
+### **Step 3: Web Application &amp; Flask Integration**
+
+**Goal:** Build a web interface using **HTML, CSS, and JavaScript**, and connect it to the Python engine using **Flask**[2][3].
+
+* **Teammate 1 (Flask Server &amp; API Routes):**
+  * Sets up the **Flask backend** environment and configures server routes (e.g., `/` for main interface, `/recommend` for processing forms)[3].
+  * Connects the Flask routes to pass user input from the front-end to the Python recommendation engine and return ranked JSON output[3][7].
+* **Teammate 2 (Frontend Interface &amp; User Input Forms):**
+  * Codes the **HTML and CSS** pages for user forms (budget input, ingredient checklists, meal type selectors)[3][5].
+  * Writes **JavaScript** to handle user interactions and dynamically display recommended meals, ingredients, and estimated costs[3].
+
+---
+
+### **Step 4: Integration &amp; Output Display**
+
+**Goal:** Ensure user inputs correctly trigger the recommendation pipeline and display ranked results clearly[2][7].
+
+* **Teammate 1:** Tests the end-to-end data pipeline from Flask to the AI engine, verifying score calculations and exclusion logic[3].
+* **Teammate 2:** Refines the UI/UX styling, formatting the recommendation result cards (showing meal name, ingredients, and estimated cost) and adding form input error-checking[3].
+
+---
+
+### **Step 5: System Evaluation &amp; User Testing**
+
+**Goal:** Evaluate the system using **20 test scenarios** and feedback from at least **10 potential users** before the final demonstration[2][5].
+
+* **Teammate 1 (Technical Scenarios - 10 Tests):**
+  * Designs and runs 10 technical test edge-cases (e.g., zero budget, minimal ingredients, conflicting preferences) to evaluate algorithm accuracy and error handling[2].
+  * Compiles algorithm performance metrics and technical evaluation notes[2][5].
+* **Teammate 2 (User Feedback &amp; Usability - 10 Tests + 10 Users):**
+  * Coordinates and executes 10 realistic student scenario tests and conducts user evaluation sessions with 10 university students[2][5].
+  * Collects and summarizes user feedback regarding meal affordability, recommendation satisfaction, and web app usability for the project report
+[21/11/2026, 12:15:53] Yomide: Step 1: Teammate 1
+Step 2:  Teammate 2
+Step 3: Teammate 1
+Step 4: Teammate 1
+Step 5: anyone
+[21/11/2026, 12:16:02] Mitsui: Eyram 
+Step 1: Teammate 2
+Step 2: Teammate 1
+Step 3: Teammate 2
+Step 4: Teammate 2
+Step 5: (both of us)
+[22/11/2026, 20:46:52] Yomide: Were you able to do any research on what we are doing to do regarding the recipes, etc?
+[23/11/2026, 10:04:01] Mitsui: Not yet i'll do it today
+‎[24/11/2026, 21:38:02] Yomide: smartmeal_dataset.csv ‎document omitted
+‎[24/11/2026, 21:38:02] Yomide: validate_dataset.py ‎document omitted
+[24/11/2026, 21:38:20] Yomide: Will do more predictions.
+[25/11/2026, 01:28:42] Mitsui: Alright sorry I didn’t see it earlier enough
+[29/11/2026, 23:08:00] Yomide: I'd like you to handle two major components:
+
+**1. Dataset Development and Preprocessing**
+
+- Verify our existing 30 meals and add 10 meals from other African countries.
+- Verify ingredients and estimated preparation costs.
+- Standardise ingredient names and food categories.
+- Clean and organise the dataset into CSV format.
+- Keep track of research sources and document the data collection and preprocessing process.
+
+**2. Frontend Development and UI/UX Design**
+
+- Develop the homepage using HTML, CSS and JavaScript.
+- Create the input interface for budget, ingredients, meal types and food preferences.
+- Design the recommendation results page with meal images, prices, matching percentages and recommendation explanations.
+- Ensure the website is responsive and visually professional.
+
+You can use sample recommendation results for the frontend for now.
+
+I'll handle the AI recommendation algorithm, mathematical scoring model, Python and Flask backend, system integration and technical evaluation.
+[30/11/2026, 00:21:29] Mitsui: alright
+[30/11/2026, 17:27:51] Yomide: Should we build something someone can use offline?
+[30/11/2026, 17:28:15] Yomide: Or should we use something that can work online?
+‎[30/11/2026, 17:41:48] Yomide: ‎image omitted
+‎[30/11/2026, 17:42:27] Yomide: ‎image omitted
+[02/12/2026, 00:14:55] Mitsui: hmmm I'm not sure
+[02/12/2026, 00:15:31] Mitsui: I think I prefer the offline option
+[02/12/2026, 00:32:54] Mitsui: Hm but haven't you done most in part 2?
+[02/12/2026, 00:58:46] Yomide: I didn’t
+[04/12/2026, 19:05:15] Yomide: can you try this link?
+[04/12/2026, 19:05:17] Yomide: http://127.0.0.1:5000/login
+[04/12/2026, 19:05:37] Yomide: and tell me what you think about it?
+[04/12/2026, 20:32:41] Mitsui: Sure!
+[04/12/2026, 20:39:09] Yomide: try that but will come with the final work soon
+[04/12/2026, 20:39:34] Mitsui: hm it's not running
+[04/12/2026, 21:10:36] Yomide: ooh okay
+[05/12/2026, 00:31:43] Yomide: For it to work for you, fetch everything from the repository link to VS Code. Then type:
+cd SmartMeal
+python app.py
+[05/12/2026, 00:32:10] Yomide: That's if you have this: (.venv)
+‎[05/12/2026, 00:43:02] Yomide: Login _ SmartMeal and 1 more page - School - Microsoft​ Edge 2026-12-05 00-34-04.mp4 ‎document omitted
+[08/12/2026, 10:53:33] Mitsui: Hi, sorry I was so evasive about the project. I had my final hardware project yesterday; it really kept me busy. Can you help me catch up so I can help finish up?
+[08/12/2026, 12:05:44] Yomide: Alright

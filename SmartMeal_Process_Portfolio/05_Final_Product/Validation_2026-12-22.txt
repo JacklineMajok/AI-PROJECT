@@ -1,0 +1,17 @@
+Verification performed during portfolio assembly on 22 December 2026 (not earlier work).
+Command: python -m unittest discover -s tests -v
+Return code: 0
+test_invalid (test_priorities.PriorityTests.test_invalid) ... ok
+test_no_affordable (test_priorities.PriorityTests.test_no_affordable) ... ok
+test_weights (test_priorities.PriorityTests.test_weights) ... ok
+test_budget_and_ranking (test_recommender.RecommendationTests.test_budget_and_ranking) ... ok
+test_dataset (test_recommender.RecommendationTests.test_dataset) ... ok
+test_ingredient_partition (test_recommender.RecommendationTests.test_ingredient_partition) ... ok
+test_invalid_preference (test_recommender.RecommendationTests.test_invalid_preference) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+
+Full Flask browser run not performed; Flask unavailable in this workspace.
